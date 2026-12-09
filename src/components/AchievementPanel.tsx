@@ -17,14 +17,16 @@ export default function AchievementPanel({ unlocked }: Props) {
   return (
     <div className="mb-6">
       <button
+        type="button"
         onClick={() => setOpen(!open)}
-        className="w-full text-left bg-transparent border border-cyan-400/10 p-3 font-mono cursor-pointer transition-all hover:bg-cyan-400/[0.03]"
+        aria-expanded={open}
+        className="w-full text-left bg-transparent border border-cyan-400/40 p-3 min-h-[44px] font-mono cursor-pointer transition-all hover:bg-cyan-400/10"
       >
         <div className="flex justify-between items-center">
-          <span className="text-[0.6rem] tracking-[3px] text-cyan-400/40">
+          <span className="text-[0.68rem] tracking-[3px] text-cyan-300">
             ACHIEVEMENTS ({unlocked.size}/{ACHIEVEMENTS.length})
           </span>
-          <span className="text-[0.6rem] text-cyan-400/30">
+          <span aria-hidden="true" className="text-[0.68rem] text-cyan-300">
             {open ? '\u25B2' : '\u25BC'}
           </span>
         </div>
@@ -57,24 +59,23 @@ export default function AchievementPanel({ unlocked }: Props) {
                     className="p-2 border transition-all"
                     style={{
                       borderColor: isUnlocked
-                        ? 'rgba(255,215,0,0.25)'
-                        : 'rgba(0,255,255,0.06)',
+                        ? 'rgba(255,215,0,0.45)'
+                        : 'rgba(103,232,249,0.28)',
                       background: isUnlocked
-                        ? 'rgba(255,215,0,0.04)'
-                        : 'transparent',
-                      opacity: isUnlocked ? 1 : 0.4,
+                        ? 'rgba(255,215,0,0.06)'
+                        : '#050b0e',
                     }}
                   >
                     <div className="flex items-center gap-2">
-                      <span className="text-lg">{isUnlocked ? a.icon : "\u{1F512}"}</span>
+                      <span className="text-lg" aria-hidden="true">{isUnlocked ? a.icon : "\u{1F512}"}</span>
                       <div>
                         <div
-                          className="text-[0.55rem] tracking-[1px] font-bold"
-                          style={{ color: isUnlocked ? '#ffd700' : 'rgba(0,255,255,0.3)' }}
+                          className="text-[0.62rem] tracking-[1px] font-bold"
+                          style={{ color: isUnlocked ? '#ffd700' : '#67e8f9' }}
                         >
                           {a.title}
                         </div>
-                        <div className="text-[0.45rem] text-cyan-400/25">
+                        <div className="text-[0.58rem] text-cyan-200">
                           {isUnlocked ? a.description : '???'}
                         </div>
                       </div>

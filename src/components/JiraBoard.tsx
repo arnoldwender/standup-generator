@@ -15,14 +15,14 @@ interface JiraLabel {
 }
 
 const LABELS: JiraLabel[] = [
-  { text: 'tech-debt', bg: '#e8f0fe', color: '#1a73e8' },
-  { text: 'probably-fine', bg: '#fef7e0', color: '#e37400' },
-  { text: 'dont-ask', bg: '#fce8e6', color: '#d93025' },
+  { text: 'tech-debt', bg: '#e8f0fe', color: '#1557b0' },
+  { text: 'probably-fine', bg: '#fef7e0', color: '#9a4b00' },
+  { text: 'dont-ask', bg: '#fce8e6', color: '#b31412' },
   { text: 'legacy', bg: '#e6f4ea', color: '#137333' },
-  { text: 'haunted', bg: '#f3e8fd', color: '#8430ce' },
-  { text: 'needs-prayer', bg: '#fce8e6', color: '#d93025' },
-  { text: 'works-locally', bg: '#e8f0fe', color: '#1a73e8' },
-  { text: 'blame-the-intern', bg: '#fef7e0', color: '#e37400' },
+  { text: 'haunted', bg: '#f3e8fd', color: '#7627bb' },
+  { text: 'needs-prayer', bg: '#fce8e6', color: '#b31412' },
+  { text: 'works-locally', bg: '#e8f0fe', color: '#1557b0' },
+  { text: 'blame-the-intern', bg: '#fef7e0', color: '#9a4b00' },
 ];
 
 /* --- Ticket data --- */
@@ -39,10 +39,10 @@ interface JiraTicket {
 
 /* Priority icons matching Jira's style */
 const PRIORITY_ICONS: Record<string, { color: string; arrow: string }> = {
-  highest: { color: '#d93025', arrow: '\u2191\u2191' },
-  high: { color: '#e37400', arrow: '\u2191' },
-  medium: { color: '#e37400', arrow: '\u2192' },
-  low: { color: '#1a73e8', arrow: '\u2193' },
+  highest: { color: '#b31412', arrow: '\u2191\u2191' },
+  high: { color: '#9a4b00', arrow: '\u2191' },
+  medium: { color: '#9a4b00', arrow: '\u2192' },
+  low: { color: '#1557b0', arrow: '\u2193' },
 };
 
 /* Pick random items from array */
@@ -200,7 +200,7 @@ export default function JiraBoard() {
             <div style={{ fontSize: 14, fontWeight: 600, color: '#172b4d', fontFamily: '-apple-system, BlinkMacSystemFont, sans-serif' }}>
               Sprint 47 — The Reckoning
             </div>
-            <div style={{ fontSize: 11, color: '#5e6c84', fontFamily: '-apple-system, BlinkMacSystemFont, sans-serif' }}>
+            <div style={{ fontSize: 11, color: '#374151', fontFamily: '-apple-system, BlinkMacSystemFont, sans-serif' }}>
               PROJ Board &middot; 9 issues &middot; 0 story points estimated
             </div>
           </div>
@@ -245,7 +245,7 @@ export default function JiraBoard() {
                   fontWeight: 700,
                   textTransform: 'uppercase',
                   letterSpacing: 1,
-                  color: '#5e6c84',
+                  color: '#374151',
                   padding: '8px 8px 6px',
                   fontFamily: '-apple-system, BlinkMacSystemFont, sans-serif',
                   display: 'flex',
@@ -261,7 +261,7 @@ export default function JiraBoard() {
                     padding: '1px 7px',
                     fontSize: 11,
                     fontWeight: 600,
-                    color: '#5e6c84',
+                    color: '#374151',
                   }}
                 >
                   {col.tickets.length}
@@ -272,7 +272,7 @@ export default function JiraBoard() {
               <div
                 style={{
                   fontSize: 10,
-                  color: '#97a0af',
+                  color: '#374151',
                   padding: '0 8px 8px',
                   fontFamily: '-apple-system, BlinkMacSystemFont, sans-serif',
                   fontStyle: 'italic',
@@ -349,7 +349,7 @@ export default function JiraBoard() {
                                 alignItems: 'center',
                                 justifyContent: 'space-between',
                                 fontSize: 11,
-                                color: '#5e6c84',
+                                color: '#374151',
                               }}
                             >
                               <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
@@ -369,7 +369,7 @@ export default function JiraBoard() {
                                     padding: '0px 6px',
                                     fontSize: 10,
                                     fontWeight: 600,
-                                    color: '#5e6c84',
+                                    color: '#374151',
                                   }}
                                 >
                                   {ticket.points} SP
@@ -381,7 +381,7 @@ export default function JiraBoard() {
                                     height: 22,
                                     borderRadius: '50%',
                                     background: ticket.assignee === 'Unassigned' ? '#dfe1e6' : '#0052cc',
-                                    color: ticket.assignee === 'Unassigned' ? '#97a0af' : '#fff',
+                                    color: ticket.assignee === 'Unassigned' ? '#374151' : '#fff',
                                     display: 'flex',
                                     alignItems: 'center',
                                     justifyContent: 'center',
@@ -415,7 +415,7 @@ export default function JiraBoard() {
           padding: '6px 16px',
           borderTop: '1px solid #dfe1e6',
           fontSize: 10,
-          color: '#97a0af',
+          color: '#374151',
           fontFamily: '-apple-system, BlinkMacSystemFont, sans-serif',
           display: 'flex',
           justifyContent: 'space-between',

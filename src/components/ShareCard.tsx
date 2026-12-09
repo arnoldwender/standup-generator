@@ -5,7 +5,6 @@
 
 import { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import html2canvas from 'html2canvas';
 import type { StandupResult } from '../data/standup-data';
 
 interface Props {
@@ -22,6 +21,7 @@ export default function ShareCard({ result, onShare }: Props) {
     setGenerating(true);
 
     try {
+      const { default: html2canvas } = await import('html2canvas');
       const canvas = await html2canvas(cardRef.current, {
         backgroundColor: '#1a1a2e',
         scale: 2,
@@ -123,11 +123,12 @@ export default function ShareCard({ result, onShare }: Props) {
 
       {/* Download button */}
       <motion.button
+        type="button"
         whileHover={{ scale: 1.02 }}
         whileTap={{ scale: 0.98 }}
         onClick={generateImage}
         disabled={generating}
-        className="w-full bg-transparent border border-purple-400/25 text-purple-400/60 font-mono text-[0.65rem] py-2.5 px-3 cursor-pointer tracking-[2px] hover:bg-purple-400/10 transition-all disabled:opacity-30"
+        className="w-full bg-transparent border border-purple-400/50 text-purple-300 font-mono text-[0.68rem] py-2.5 px-3 min-h-[44px] cursor-pointer tracking-[2px] hover:bg-purple-400/10 transition-all disabled:opacity-60"
       >
         {generating ? 'GENERATING...' : 'DOWNLOAD SHARE CARD'}
       </motion.button>

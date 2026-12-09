@@ -136,23 +136,27 @@ export default function FakeChangelog() {
       {/* Toggle buttons */}
       <div style={{ display: 'flex', gap: 8, marginBottom: 8 }}>
         <button
+          type="button"
           onClick={() => { setShowChangelog(!showChangelog); setShowPro(false); }}
-          className="flex-1 bg-transparent border font-mono text-[0.62rem] py-2.5 px-4 cursor-pointer tracking-[2px] transition-all"
+          aria-expanded={showChangelog}
+          className="flex-1 bg-transparent border font-mono text-[0.68rem] py-2.5 px-4 min-h-[44px] cursor-pointer tracking-[2px] transition-all"
           style={{
-            borderColor: showChangelog ? '#00ffff' : 'rgba(0,255,255,0.15)',
-            color: showChangelog ? '#00ffff' : 'rgba(0,255,255,0.35)',
-            background: showChangelog ? 'rgba(0,255,255,0.05)' : 'transparent',
+            borderColor: showChangelog ? '#00ffff' : '#22d3ee',
+            color: showChangelog ? '#00ffff' : '#67e8f9',
+            background: showChangelog ? 'rgba(0,255,255,0.08)' : 'transparent',
           }}
         >
           CHANGELOG
         </button>
         <button
+          type="button"
           onClick={() => { setShowPro(!showPro); setShowChangelog(false); }}
-          className="flex-1 font-mono text-[0.62rem] py-2.5 px-4 cursor-pointer tracking-[2px] transition-all border"
+          aria-expanded={showPro}
+          className="flex-1 font-mono text-[0.68rem] py-2.5 px-4 min-h-[44px] cursor-pointer tracking-[2px] transition-all border"
           style={{
-            borderColor: showPro ? '#ffd700' : 'rgba(255,215,0,0.2)',
-            color: showPro ? '#ffd700' : 'rgba(255,215,0,0.4)',
-            background: showPro ? 'rgba(255,215,0,0.05)' : 'transparent',
+            borderColor: showPro ? '#ffd700' : '#facc15',
+            color: showPro ? '#ffd700' : '#fde047',
+            background: showPro ? 'rgba(255,215,0,0.08)' : 'transparent',
           }}
         >
           PRO TIER
@@ -190,7 +194,7 @@ export default function FakeChangelog() {
                 <div style={{ fontSize: 16, fontWeight: 700, color: '#e6edf3', fontFamily: '-apple-system, sans-serif' }}>
                   Changelog
                 </div>
-                <div style={{ fontSize: 11, color: '#484f58', fontFamily: '-apple-system, sans-serif' }}>
+                <div style={{ fontSize: 11, color: '#9ca3af', fontFamily: '-apple-system, sans-serif' }}>
                   All releases contain 0% actual features
                 </div>
               </div>
@@ -226,7 +230,7 @@ export default function FakeChangelog() {
                       >
                         {tag.label}
                       </span>
-                      <span style={{ fontSize: 11, color: '#484f58', fontFamily: '-apple-system, sans-serif' }}>
+                      <span style={{ fontSize: 11, color: '#9ca3af', fontFamily: '-apple-system, sans-serif' }}>
                         {entry.date}
                       </span>
                     </div>
@@ -331,17 +335,17 @@ export default function FakeChangelog() {
               {/* Pricing */}
               <div style={{ textAlign: 'center', marginBottom: 16 }}>
                 <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'baseline', gap: 4 }}>
-                  <span style={{ fontSize: 14, color: '#484f58', textDecoration: 'line-through', fontFamily: '-apple-system, sans-serif' }}>
+                  <span style={{ fontSize: 14, color: '#9ca3af', textDecoration: 'line-through', fontFamily: '-apple-system, sans-serif' }}>
                     $49.99/mo
                   </span>
                   <span style={{ fontSize: 28, fontWeight: 800, color: '#ffd700', fontFamily: '-apple-system, sans-serif' }}>
                     $0.00
                   </span>
-                  <span style={{ fontSize: 12, color: '#484f58', fontFamily: '-apple-system, sans-serif' }}>
+                  <span style={{ fontSize: 12, color: '#9ca3af', fontFamily: '-apple-system, sans-serif' }}>
                     /mo
                   </span>
                 </div>
-                <div style={{ fontSize: 10, color: '#484f58', fontFamily: '-apple-system, sans-serif' }}>
+                <div style={{ fontSize: 10, color: '#9ca3af', fontFamily: '-apple-system, sans-serif' }}>
                   Because charging for fake standups felt wrong (our lawyers agreed)
                 </div>
               </div>
@@ -380,7 +384,7 @@ export default function FakeChangelog() {
                   justifyContent: 'center',
                   gap: 16,
                   fontSize: 10,
-                  color: '#484f58',
+                  color: '#9ca3af',
                   fontFamily: '-apple-system, sans-serif',
                 }}
               >
@@ -388,7 +392,7 @@ export default function FakeChangelog() {
                 <span>GDPR Ready*</span>
                 <span>ISO 27001*</span>
               </div>
-              <div style={{ textAlign: 'center', fontSize: 8, color: '#30363d', marginTop: 4 }}>
+              <div style={{ textAlign: 'center', fontSize: 10, color: '#9ca3af', marginTop: 4 }}>
                 *None of these are real
               </div>
             </div>
