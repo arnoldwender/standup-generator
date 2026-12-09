@@ -28,7 +28,7 @@ function ScoreGauge({ score, label, size = 80 }: { score: number; label: string;
   return (
     <div style={{ textAlign: 'center' }}>
       <div style={{ position: 'relative', width: size, height: size, margin: '0 auto' }}>
-        <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
+        <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden="true">
           {/* Background circle */}
           <circle
             cx={size / 2}
@@ -225,7 +225,7 @@ export default function ExcuseMetrics({ standupText }: Props) {
           textAlign: 'center',
         }}
       >
-        <div style={{ fontSize: 12, color: '#484f58', fontFamily: '-apple-system, sans-serif' }}>
+        <div style={{ fontSize: 12, color: '#9ca3af', fontFamily: '-apple-system, sans-serif' }}>
           Generate a standup to see your Excuse Quality Metrics
         </div>
       </div>
@@ -251,7 +251,7 @@ export default function ExcuseMetrics({ standupText }: Props) {
           <div style={{ fontSize: 16, fontWeight: 700, color: '#e6edf3', fontFamily: '-apple-system, sans-serif' }}>
             Excuse Quality Report
           </div>
-          <div style={{ fontSize: 11, color: '#484f58', marginTop: 2, fontFamily: '-apple-system, sans-serif' }}>
+          <div style={{ fontSize: 11, color: '#9ca3af', marginTop: 2, fontFamily: '-apple-system, sans-serif' }}>
             Powered by StandupAI&trade; Believability Engine v4.2.0
           </div>
         </div>
@@ -261,7 +261,7 @@ export default function ExcuseMetrics({ standupText }: Props) {
           style={{
             background: seniorMode ? 'rgba(136,46,224,0.15)' : 'rgba(255,255,255,0.05)',
             border: `1px solid ${seniorMode ? '#8b5cf6' : '#30363d'}`,
-            color: seniorMode ? '#a78bfa' : '#484f58',
+            color: seniorMode ? '#a78bfa' : '#9ca3af',
             borderRadius: 6,
             padding: '6px 12px',
             fontSize: 11,
@@ -393,13 +393,13 @@ export default function ExcuseMetrics({ standupText }: Props) {
           border: '1px solid #30363d',
           borderTop: 'none',
           fontSize: 10,
-          color: '#484f58',
+          color: '#9ca3af',
           fontFamily: '-apple-system, sans-serif',
           display: 'flex',
           justifyContent: 'space-between',
         }}
       >
-        <span>Report generated in 0.{Math.floor(Math.random() * 900) + 100}s</span>
+        <span>Report generated in 0.137s</span>
         <span>StandupAI Believability Engine</span>
       </div>
     </div>

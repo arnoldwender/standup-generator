@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://standup-generator.netlify.app/sitemap.xml

@@ -112,12 +112,13 @@ export default function BingoCard({ standupText, onBingo }: Props) {
   return (
     <div className="mb-6 border border-cyan-400/15 p-4">
       <div className="flex justify-between items-center mb-3">
-        <span className="text-[0.6rem] tracking-[3px] text-cyan-400/40">
+        <span className="text-[0.68rem] tracking-[3px] text-cyan-300">
           STANDUP BINGO
         </span>
         <button
+          type="button"
           onClick={reset}
-          className="text-[0.5rem] tracking-[2px] text-cyan-400/25 hover:text-cyan-400/60 font-mono cursor-pointer bg-transparent border-none transition-colors"
+          className="text-[0.65rem] tracking-[2px] text-cyan-300 hover:text-cyan-200 font-mono cursor-pointer bg-transparent border border-cyan-400/40 px-2 py-1 min-h-[44px] transition-colors"
         >
           NEW CARD
         </button>
@@ -153,7 +154,7 @@ export default function BingoCard({ standupText, onBingo }: Props) {
                   ? '#ffd700'
                   : isMarked
                     ? '#00ffff'
-                    : 'rgba(0,255,255,0.3)',
+                    : '#67e8f9',
               }}
             >
               {phrase}

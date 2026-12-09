@@ -2,8 +2,40 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --color-bg: #000000;
+  --color-cyan: #00ffff;
+  --space-2: 0.5rem;
+  --space-4: 1rem;
+  --size-touch: 44px;
+  --border-thin: 1px;
+  --border-focus: 2px;
+}
+
 * {
   box-sizing: border-box;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 10001;
+  background: var(--color-bg);
+  color: var(--color-cyan);
+  border: var(--border-focus) solid var(--color-cyan);
+  padding: var(--space-2) var(--space-4);
+  font-family: monospace;
+  min-height: var(--size-touch);
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  left: var(--space-2);
+  top: var(--space-2);
 }
 
 /* --- Animations --- */
@@ -138,6 +170,24 @@
 }
 
 /* --- Scrollbar styling for the dark theme --- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .crt-beam {
+    animation: none !important;
+    display: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  button, [role="button"], a {
+    border: var(--border-thin) solid ButtonText !important;
+  }
+}
 ::-webkit-scrollbar {
   width: 6px;
 }

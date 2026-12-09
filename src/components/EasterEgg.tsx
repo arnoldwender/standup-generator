@@ -42,10 +42,10 @@ export default function EasterEgg({ sessionCount, show }: Props) {
           exit={{ opacity: 0, y: -10 }}
           className="mb-4 border border-red-500/20 bg-red-500/[0.05] p-3 text-center"
         >
-          <div className="text-[0.55rem] tracking-[3px] text-red-500/40 mb-1">
+          <div className="text-[0.65rem] tracking-[3px] text-red-400 mb-1">
             EASTER EGG
           </div>
-          <div className="text-[0.72rem] tracking-[2px] text-red-400/70">
+          <div className="text-[0.75rem] tracking-[2px] text-red-300">
             {message}
           </div>
         </motion.div>

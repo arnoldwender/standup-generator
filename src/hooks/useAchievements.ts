@@ -1,9 +1,4 @@
-/* ========================================
-   Achievement system — tracks unlocked
-   achievements in localStorage
-   ======================================== */
-
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useRef, useEffect } from 'react';
 import { ACHIEVEMENTS } from '../data/standup-data';
 import type { Achievement } from '../data/standup-data';
 
@@ -13,36 +8,49 @@ export function useAchievements() {
   const [unlocked, setUnlocked] = useState<Set<string>>(() => {
     try {
       const stored = localStorage.getItem(STORAGE_KEY);
-      return stored ? new Set(JSON.parse(stored)) : new Set();
+      if (!stored) return new Set();
+      const parsed: unknown = JSON.parse(stored);
+      return Array.isArray(parsed)
+        ? new Set(parsed.filter((v): v is string => typeof v === 'string'))
+        : new Set();
     } catch {
       return new Set();
     }
   });
 
-  /* Recently unlocked — for showing notification */
+  const unlockedRef = useRef<Set<string>>(unlocked);
+  const dismissTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [recentUnlock, setRecentUnlock] = useState<Achievement | null>(null);
 
-  /* Persist only when an achievement is unlocked — an effect on `unlocked` would write on page load (§ 25 TDDDG) */
-  const unlock = useCallback(
-    (id: string) => {
-      if (unlocked.has(id)) return;
-      const next = new Set(unlocked);
-      next.add(id);
-      setUnlocked(next);
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify([...next]));
-      } catch {
-        /* localStorage unavailable */
-      }
-      const achievement = ACHIEVEMENTS.find((a) => a.id === id);
-      if (achievement) {
-        setRecentUnlock(achievement);
-        /* Auto-dismiss after 3 seconds */
-        setTimeout(() => setRecentUnlock(null), 3000);
-      }
-    },
-    [unlocked],
-  );
+  useEffect(() => {
+    unlockedRef.current = unlocked;
+  }, [unlocked]);
+
+  useEffect(() => {
+    return () => {
+      if (dismissTimerRef.current) clearTimeout(dismissTimerRef.current);
+    };
+  }, []);
+
+  /* Ref-backed Set ensures synchronous multi-unlock calls inside generate() never drop earlier IDs */
+  const unlock = useCallback((id: string) => {
+    if (unlockedRef.current.has(id)) return;
+    const next = new Set(unlockedRef.current);
+    next.add(id);
+    unlockedRef.current = next;
+    setUnlocked(next);
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...next]));
+    } catch {
+      /* localStorage unavailable */
+    }
+    const achievement = ACHIEVEMENTS.find((a) => a.id === id);
+    if (achievement) {
+      setRecentUnlock(achievement);
+      if (dismissTimerRef.current) clearTimeout(dismissTimerRef.current);
+      dismissTimerRef.current = setTimeout(() => setRecentUnlock(null), 3000);
+    }
+  }, []);
 
   return {
     unlocked,
