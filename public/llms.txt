@@ -4,7 +4,7 @@
 
 ## Tech Stack
 - React 18, TypeScript, Vite, Tailwind CSS
-- Framer Motion, canvas-confetti, html2canvas, Lucide React
+- Framer Motion, canvas-confetti, html2canvas, @hello-pangea/dnd
 
 ## Key Files
 - src/App.tsx — main application entry
