@@ -31,7 +31,7 @@ Built by [Arnold Wender](https://arnoldwender.com)
 - **Framer Motion** — smooth animations and transitions
 - **canvas-confetti** — celebration effects
 - **html2canvas** — standup card export
-- **Lucide React** — icon set
+- **@hello-pangea/dnd** — drag-and-drop Jira board
 
 ## Getting Started
 
@@ -54,6 +54,14 @@ Open [http://localhost:5173](http://localhost:5173) in your browser.
 ```bash
 npm run build
 npm run preview
+```
+
+## Verification
+
+```bash
+npm run typecheck
+npm run lint
+npm test
 ```
 
 ## Contributing
